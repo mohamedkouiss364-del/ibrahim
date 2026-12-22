@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  
+  <defs>
+    <linearGradient id="hexFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3D2517"/>
+      <stop offset="1" stop-color="#21120A"/>
+    </linearGradient>
+    <linearGradient id="goldStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8DF9C"/>
+      <stop offset=".45" stop-color="#D9A03C"/>
+      <stop offset="1" stop-color="#B4741C"/>
+    </linearGradient>
+    <linearGradient id="dropGold" x1=".15" y1=".05" x2=".85" y2=".95">
+      <stop offset="0" stop-color="#FFF0BE"/>
+      <stop offset=".35" stop-color="#F4C860"/>
+      <stop offset=".72" stop-color="#DFA033"/>
+      <stop offset="1" stop-color="#BC7A1B"/>
+    </linearGradient>
+    <radialGradient id="dropGlow" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#FFF7D8" stop-opacity=".55"/>
+      <stop offset=".55" stop-color="#F9D679" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="64" height="64" rx="14" fill="#2A180E"/>
+  <g transform="translate(11.5 3.5) scale(0.48)">
+    <polygon points="52,12 93.57,36 93.57,84 52,108 10.43,84 10.43,36" fill="#3A2214" stroke="url(#goldStroke)" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M52 35 C52 35 73 57.2 73 73 A21 21 0 1 1 31 73 C31 57.2 52 35 52 35 Z" fill="url(#dropGold)"/>
+    <polygon points="52,64.4 60.09,69.1 60.09,78.6 52,83.3 43.91,78.6 43.91,69.1" fill="#2A180E"/>
+  </g>
+</svg>

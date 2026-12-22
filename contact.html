@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — IBRAHIM Natural Honey</title>
+  <meta name="description" content="Une question sur nos miels, votre commande ou la livraison ? Contactez IBRAHIM Natural Honey sur WhatsApp, par téléphone ou via notre formulaire. Réponse du lundi au samedi.">
+  <meta name="theme-color" content="#1e1009">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="apple-touch-icon" href="images/logo-mark.png">
+  <link rel="preload" href="fonts/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var q = new URLSearchParams(window.location.search).get('lang');
+        var l = q || window.localStorage.getItem('ibrahim_lang');
+        if (l !== 'fr' && l !== 'en' && l !== 'ar') l = 'fr';
+        d.lang = l;
+        d.dir = l === 'ar' ? 'rtl' : 'ltr';
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-page="contact" data-title-key="title_contact">
+  <a class="skip-link" href="#main" data-i18n="skip">Aller au contenu principal</a>
+
+  <div class="site-header-root" data-site-header></div>
+
+  <main id="main">
+    <!-- ===================== EN-TÊTE DE PAGE ===================== -->
+    <section class="page-hero">
+      <div class="container page-hero__inner">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+          <a href="index.html" data-i18n="nav_home">Accueil</a>
+          <span class="flip-rtl" data-icon="chevron"></span>
+          <span class="breadcrumb__current" aria-current="page" data-i18n="nav_contact">Contact</span>
+        </nav>
+        <span class="eyebrow" data-i18n="contact_eyebrow">Service client</span>
+        <h1 class="page-title page-hero__title" data-i18n="contact_title">Contactez-nous</h1>
+        <p class="page-hero__lead" data-i18n="contact_lead">Une question sur nos miels, votre commande ou une livraison ? Écrivez-nous sur WhatsApp ou via le formulaire ci-dessous : nous répondons du lundi au samedi, de 9h à 19h.</p>
+      </div>
+    </section>
+
+    <!-- ===================== COORDONNÉES & FORMULAIRE ===================== -->
+    <section class="section section--tight">
+      <div class="container contact-layout">
+        <div class="contact-info" data-reveal="left">
+          <a class="contact-card" href="https://wa.me/212600000000" target="_blank" rel="noopener" data-wa-link>
+            <span class="contact-card__icon contact-card__icon--wa" data-icon="whatsapp"></span>
+            <div>
+              <h3 data-i18n="ci_wa_title">WhatsApp</h3>
+              <p data-config="phone">+212 6 00 00 00 00</p>
+              <small data-i18n="ci_wa_hint">Réponse rapide, du lundi au samedi</small>
+            </div>
+          </a>
+
+          <a class="contact-card" href="tel:+212600000000" data-config-href="phone">
+            <span class="contact-card__icon" data-icon="phone"></span>
+            <div>
+              <h3 data-i18n="ci_phone_title">Téléphone</h3>
+              <p data-config="phone">+212 6 00 00 00 00</p>
+              <small data-i18n="ci_phone_hint">Appels pendant les horaires d'ouverture</small>
+            </div>
+          </a>
+
+          <a class="contact-card" href="mailto:contact@ibrahimhoney.ma" data-config-href="email">
+            <span class="contact-card__icon" data-icon="mail"></span>
+            <div>
+              <h3 data-i18n="ci_email_title">E-mail</h3>
+              <p data-config="email">contact@ibrahimhoney.ma</p>
+              <small data-i18n="ci_email_hint">Réponse sous 24 h ouvrées</small>
+            </div>
+          </a>
+
+          <div class="contact-card">
+            <span class="contact-card__icon" data-icon="pin"></span>
+            <div>
+              <h3 data-i18n="ci_address_title">Atelier &amp; boutique</h3>
+              <p data-i18n="footer_address">Route de l'Ourika, Km 12, Marrakech, Maroc</p>
+              <small data-i18n="ci_address_hint">Visite sur rendez-vous uniquement</small>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <span class="contact-card__icon" data-icon="clock"></span>
+            <div>
+              <h3 data-i18n="ci_hours_title">Horaires</h3>
+              <p data-i18n="hours_value">Lundi – Samedi : 9h00 – 19h00</p>
+              <small data-i18n="ci_hours_hint">Fermé le dimanche</small>
+            </div>
+          </div>
+
+          <p class="contact-aside-note">
+            <span data-icon="info"></span>
+            <span data-i18n="contact_aside_note">Pour commander immédiatement, ajoutez vos produits au panier : vous finaliserez votre commande en ligne, envoyée directement sur WhatsApp.</span>
+          </p>
+        </div>
+
+        <div class="form-card" data-reveal="right">
+          <h2 class="form-card__title" data-i18n="form_title">Envoyez-nous un message</h2>
+          <p class="form-card__intro" data-i18n="form_intro">Remplissez ce formulaire : votre message s'ouvrira directement dans WhatsApp, prêt à être envoyé.</p>
+
+          <form id="contact-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="ct-name" data-i18n="form_name">Nom complet</label>
+                <input id="ct-name" name="name" type="text" autocomplete="name" placeholder="Votre nom et prénom" data-i18n-placeholder="ph_name" aria-describedby="ct-name-err" required>
+                <p class="field__error" id="ct-name-err" data-contact-error="name"></p>
+              </div>
+
+              <div class="field">
+                <label for="ct-phone" data-i18n="form_phone">Téléphone</label>
+                <input id="ct-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+212 6 12 34 56 78" data-i18n-placeholder="ph_phone" aria-describedby="ct-phone-err" required>
+                <p class="field__error" id="ct-phone-err" data-contact-error="phone"></p>
+              </div>
+
+              <div class="field">
+                <label for="ct-email" data-i18n="form_email">E-mail (facultatif)</label>
+                <input id="ct-email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.com" data-i18n-placeholder="ph_email" aria-describedby="ct-email-err">
+                <p class="field__error" id="ct-email-err" data-contact-error="email"></p>
+              </div>
+
+              <div class="field">
+                <label for="ct-subject" data-i18n="form_subject">Sujet</label>
+                <div class="select-wrap">
+                  <select id="ct-subject" name="subject">
+                    <option value="order" data-i18n="subj_order">Question sur une commande</option>
+                    <option value="product" data-i18n="subj_product">Conseil produit</option>
+                    <option value="delivery" data-i18n="subj_delivery">Livraison &amp; paiement</option>
+                    <option value="other" data-i18n="subj_other">Autre demande</option>
+                  </select>
+                  <span data-icon="chevronDown"></span>
+                </div>
+              </div>
+
+              <div class="field field--full">
+                <label for="ct-message" data-i18n="form_message">Votre message</label>
+                <textarea id="ct-message" name="message" rows="5" placeholder="Comment pouvons-nous vous aider ?" data-i18n-placeholder="ph_message" aria-describedby="ct-message-err" required></textarea>
+                <p class="field__error" id="ct-message-err" data-contact-error="message"></p>
+              </div>
+            </div>
+
+            <div class="form-foot">
+              <button type="submit" class="btn btn--wa btn--lg">
+                <span data-icon="whatsapp"></span>
+                <span data-i18n="contact_submit">Envoyer sur WhatsApp</span>
+              </button>
+              <p class="form-note">
+                <span data-icon="lock"></span>
+                <span data-i18n="contact_privacy">Vos informations restent confidentielles et ne servent qu'à vous répondre.</span>
+              </p>
+            </div>
+
+            <div class="form-success" id="contact-success" role="status" hidden>
+              <span data-icon="check"></span>
+              <div>
+                <span data-i18n="contact_success">Votre message est prêt ! WhatsApp s'ouvre dans un nouvel onglet.</span>
+                <a id="contact-success-link" href="https://wa.me/212600000000" target="_blank" rel="noopener" data-i18n="contact_success_link">Cliquez ici si ce n'est pas le cas.</a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ ===================== -->
+    <section class="section section--sand">
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal>
+          <div class="section-head__main">
+            <span class="eyebrow" data-i18n="faq_eyebrow">Questions fréquentes</span>
+            <h2 class="section-title" data-i18n-html="faq_title">Vous avez <em>une question ?</em></h2>
+          </div>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open data-reveal>
+            <summary data-i18n="faq1_q">Quels sont les délais de livraison ?</summary>
+            <div class="faq-item__body" data-i18n="faq1_a">Les commandes sont expédiées sous 24 à 48 h ouvrées. La livraison prend ensuite 1 à 3 jours ouvrés selon votre ville (Marrakech et Casablanca : 24 h ; autres villes : 48 à 72 h).</div>
+          </details>
+          <details class="faq-item" data-reveal>
+            <summary data-i18n="faq2_q">La livraison est-elle gratuite ?</summary>
+            <div class="faq-item__body" data-i18n="faq2_a">La livraison est offerte pour toute commande supérieure ou égale à 500 DH. En dessous de ce montant, des frais de livraison forfaitaires de 45 DH s'appliquent, partout au Maroc.</div>
+          </details>
+          <details class="faq-item" data-reveal>
+            <summary data-i18n="faq3_q">Comment payer ma commande ?</summary>
+            <div class="faq-item__body" data-i18n="faq3_a">Vous pouvez payer en espèces à la livraison ou par virement bancaire. Nous confirmons ensemble le mode choisi sur WhatsApp avant l'expédition.</div>
+          </details>
+          <details class="faq-item" data-reveal>
+            <summary data-i18n="faq4_q">Comment conserver mon miel ?</summary>
+            <div class="faq-item__body" data-i18n="faq4_a">Conservez vos pots à l'abri de la lumière et de la chaleur, entre 15 et 25 °C, avec un couvercle bien fermé. Un miel qui cristallise reste tout à fait naturel et consommable : un léger bain-marie tiède (moins de 40 °C) suffit à le rendre liquide.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="site-footer-root" data-site-footer></div>
+  <script src="js/script.js" defer></script>
+</body>
+</html>

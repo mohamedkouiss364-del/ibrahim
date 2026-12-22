@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finaliser ma commande — IBRAHIM Natural Honey</title>
+  <meta name="description" content="Finalisez votre commande de miels IBRAHIM : renseignez vos coordonnées, choisissez votre mode de paiement et envoyez votre commande sur WhatsApp.">
+  <meta name="theme-color" content="#1e1009">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="apple-touch-icon" href="images/logo-mark.png">
+  <link rel="preload" href="fonts/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var q = new URLSearchParams(window.location.search).get('lang');
+        var l = q || window.localStorage.getItem('ibrahim_lang');
+        if (l !== 'fr' && l !== 'en' && l !== 'ar') l = 'fr';
+        d.lang = l;
+        d.dir = l === 'ar' ? 'rtl' : 'ltr';
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-page="checkout" data-title-key="title_checkout">
+  <a class="skip-link" href="#main" data-i18n="skip">Aller au contenu principal</a>
+
+  <div class="site-header-root" data-site-header></div>
+
+  <main id="main">
+    <!-- ===================== EN-TÊTE DE PAGE ===================== -->
+    <section class="page-hero">
+      <div class="container page-hero__inner">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+          <a href="index.html" data-i18n="nav_home">Accueil</a>
+          <span class="flip-rtl" data-icon="chevron"></span>
+          <a href="panier.html" data-i18n="nav_cart">Panier</a>
+          <span class="flip-rtl" data-icon="chevron"></span>
+          <span class="breadcrumb__current" aria-current="page" data-i18n="co_eyebrow">Dernière étape</span>
+        </nav>
+        <span class="eyebrow" data-i18n="co_eyebrow">Dernière étape</span>
+        <h1 class="page-title page-hero__title" data-i18n="co_title">Finaliser ma commande</h1>
+        <p class="page-hero__lead" data-i18n="co_lead">Complétez vos coordonnées : votre commande sera envoyée sur WhatsApp pour une confirmation rapide et personnalisée. Aucun paiement en ligne n'est demandé.</p>
+      </div>
+    </section>
+
+    <!-- ===================== COMMANDE (formulaire, confirmation ou état vide) ===================== -->
+    <section class="section section--tight">
+      <div class="container">
+        <div id="checkout-root" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="site-footer-root" data-site-footer></div>
+  <script src="js/script.js" defer></script>
+</body>
+</html>

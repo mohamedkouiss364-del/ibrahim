@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 120" role="img" aria-label="IBRAHIM">
+  
+  <defs>
+    <linearGradient id="hexFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3D2517"/>
+      <stop offset="1" stop-color="#21120A"/>
+    </linearGradient>
+    <linearGradient id="goldStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8DF9C"/>
+      <stop offset=".45" stop-color="#D9A03C"/>
+      <stop offset="1" stop-color="#B4741C"/>
+    </linearGradient>
+    <linearGradient id="dropGold" x1=".15" y1=".05" x2=".85" y2=".95">
+      <stop offset="0" stop-color="#FFF0BE"/>
+      <stop offset=".35" stop-color="#F4C860"/>
+      <stop offset=".72" stop-color="#DFA033"/>
+      <stop offset="1" stop-color="#BC7A1B"/>
+    </linearGradient>
+    <radialGradient id="dropGlow" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#FFF7D8" stop-opacity=".55"/>
+      <stop offset=".55" stop-color="#F9D679" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g transform="translate(0 0) scale(1.0)">
+    <path d="M52,12 93.57 36 93.57 84 52 108 10.43 84 10.43 36" fill="none"/>
+    <polygon points="52,12 93.57,36 93.57,84 52,108 10.43,84 10.43,36" fill="url(#hexFill)" stroke="url(#goldStroke)" stroke-width="4.2" stroke-linejoin="round"/>
+    <polygon points="52,21.5 85.29,40.75 85.29,79.25 52,98.5 18.71,79.25 18.71,40.75" fill="none" stroke="#E7B24C" stroke-opacity=".28" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M52 35 C52 35 73 57.2 73 73 A21 21 0 1 1 31 73 C31 57.2 52 35 52 35 Z" fill="url(#dropGold)"/>
+    <path d="M52 35 C52 35 73 57.2 73 73 A21 21 0 1 1 31 73 C31 57.2 52 35 52 35 Z" fill="url(#dropGlow)"/>
+    <path d="M39.6 70 C40.1 65.3 43.1 60.8 47.6 58.2" fill="none" stroke="#FFF8E1" stroke-opacity=".62" stroke-width="2.6" stroke-linecap="round"/>
+    <polygon points="52,64.4 60.09,69.1 60.09,78.6 52,83.3 43.91,78.6 43.91,69.1" fill="#2A180E" stroke="#FFE7AB" stroke-opacity=".22" stroke-width="1"/>
+    <circle cx="52" cy="73.85" r="2.3" fill="#F6CE70"/>
+  </g>
+</svg>

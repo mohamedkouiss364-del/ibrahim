@@ -18,6 +18,10 @@ python -m http.server 8080
 
 > Utilisez toujours le même moyen (http://localhost ou fichier local) pour que le panier et la langue enregistrés soient conservés d'une page à l'autre.
 
+### Site en ligne
+
+Le site est publié sur **GitHub Pages** : **https://mohamedkouiss364-del.github.io/ibrahim/** (dépôt public `mohamedkouiss364-del/ibrahim`, branche `main`, dossier racine, fichier `.nojekyll` pour désactiver Jekyll). Les chemins sont tous relatifs : le site fonctionne aussi bien à la racine d'un domaine que dans un sous-dossier.
+
 ## 2. Arborescence
 
 ```

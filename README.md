@@ -42,6 +42,7 @@ IBRAHIM/
 ## 3. Fonctionnalités
 
 - **Trilingue FR / EN / AR (RTL)** : changement instantané depuis l'en-tête (ou le menu mobile), sans quitter la page. La langue est mémorisée (`localStorage`) et peut être forcée par URL : `index.html?lang=ar`.
+- **Mode nuit (dark mode)** : bouton lune / soleil dans l'en-tête, mémorisé dans `localStorage` (`ibrahim_theme`), appliqué avant le premier rendu (pas de flash) sur les 6 pages, avec logo clair, boutons or et contrastes adaptés ; compatible FR / EN / AR et mobile. Sans choix enregistré, le thème suit la préférence du système (`prefers-color-scheme`) ; il peut être forcé par URL : `index.html?theme=dark` ou `?theme=light`. Le `meta theme-color` suit également le thème.
 - **Catalogue** : 7 produits (six miels floraux, de montagne et rares, et le **coffret trio réel à 300 DH**), filtres par catégorie, tri (recommandés, prix croissant/décroissant, note). Chaque fiche s'ouvre dans une modale avec choix du format (250 g, 500 g, 1 kg ou coffret trio), galerie de photos pour le trio, quantité (max. 20) et total calculé en direct.
 - **Panier** : quantités, suppression, vidage, sous-total, frais de livraison et total mis à jour en direct.
   - **Livraison offerte dès 500 DH**, sinon **45 DH** partout au Maroc.
@@ -89,9 +90,9 @@ Tous les textes du site sont centralisés dans l'objet `I18N` (`fr`, `en`, `ar`)
 
 ### d) Identité visuelle
 
-- Palette : brun profond `#1e1009`, or `#d39a34`, ivoire `#fbf7ef`, blanc.
-- Logo : `images/logo.svg` (fond clair), `images/logo-light.svg` (fond sombre), `images/logo-mark.svg` (symbole seul), `images/favicon.svg`. Rasters : `logo.png`, `logo-light.png`, `logo-mark.png`.
-- Le logo est construit dans `js/script.js` (`renderChrome`) sous forme de SVG inline pour l'en-tête et le pied de page.
+- Palette : brun profond `#1e1009`, or `#d39a34`, ivoire `#fbf7ef`, blanc. Le **mode nuit** est géré par l'attribut `<html data-theme="dark">` : les variables de couleur sont redéfinies dans le bloc `[data-theme="dark"]` en fin de `css/style.css` (surfaces brun-noir `#120c08` → `#2a1d13`, textes crème, accents or éclaircis `#e7b660` / `#f0c672`), suivi des surcharges de composants (en-tête, cartes, modale, formulaires, FAQ, panier, confirmation…).
+- Logo : `images/logo.svg` (fond clair), `images/logo-light.svg` (fond sombre, utilisé automatiquement en mode nuit via les attributs `data-logo` / `data-logo-dark`), `images/logo-mark.svg` (symbole seul), `images/favicon.svg`. Rasters : `logo.png`, `logo-light.png`, `logo-mark.png`.
+- L'en-tête, le menu mobile et le pied de page sont construits dans `js/script.js` (`renderChrome`).
 
 ## 5. Crédits
 

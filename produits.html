@@ -15,13 +15,20 @@
     (function () {
       var d = document.documentElement;
       d.classList.add('js');
+      var t = 'light';
       try {
-        var q = new URLSearchParams(window.location.search).get('lang');
+        var p = new URLSearchParams(window.location.search);
+        var q = p.get('lang');
         var l = q || window.localStorage.getItem('ibrahim_lang');
         if (l !== 'fr' && l !== 'en' && l !== 'ar') l = 'fr';
         d.lang = l;
         d.dir = l === 'ar' ? 'rtl' : 'ltr';
+        t = p.get('theme') || window.localStorage.getItem('ibrahim_theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
       } catch (e) {}
+      d.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
     })();
   </script>
 </head>

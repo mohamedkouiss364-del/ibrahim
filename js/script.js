@@ -24,6 +24,7 @@
 
   const CART_KEY = 'ibrahim_cart_v1';
   const LANG_KEY = 'ibrahim_lang';
+  const THEME_KEY = 'ibrahim_theme';
   const LAST_ORDER_KEY = 'ibrahim_last_order_v1';
   const LANGS = ['fr', 'en', 'ar'];
   const DEFAULT_LANG = 'fr';
@@ -78,6 +79,9 @@
       '<rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.4 6.6v.01"/>',
     facebook:
       '<path d="M14 8h2.8V4.8H14a4.2 4.2 0 00-4.2 4.2v2.2H7.2v3.2h2.6v6h3.2v-6h2.6l.6-3.2h-3.2V9.2A1.2 1.2 0 0114 8z"/>',
+    moon: '<path d="M20.4 14.3A8.6 8.6 0 019.7 3.6a8.6 8.6 0 1010.7 10.7z"/>',
+    sun:
+      '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"/>',
     whatsapp: { fill: true, body: WA_PATH }
   };
 
@@ -218,6 +222,8 @@
       brand_home_aria: "IBRAHIM Natural Honey — Accueil",
       nav_aria: "Navigation principale",
       lang_group_aria: "Choisir la langue",
+      theme_to_dark: "Activer le mode nuit",
+      theme_to_light: "Passer en mode jour",
       cart_aria: "Voir mon panier",
       menu_open: "Ouvrir le menu",
       menu_close: "Fermer le menu",
@@ -572,6 +578,8 @@
       brand_home_aria: "IBRAHIM Natural Honey — Home",
       nav_aria: "Main navigation",
       lang_group_aria: "Choose language",
+      theme_to_dark: "Switch to night mode",
+      theme_to_light: "Switch to day mode",
       cart_aria: "View my cart",
       menu_open: "Open menu",
       menu_close: "Close menu",
@@ -926,6 +934,8 @@
       brand_home_aria: "IBRAHIM Natural Honey — الصفحة الرئيسية",
       nav_aria: "التنقل الرئيسي",
       lang_group_aria: "اختر اللغة",
+      theme_to_dark: "تفعيل الوضع الليلي",
+      theme_to_light: "التبديل إلى الوضع النهاري",
       cart_aria: "عرض سلة التسوق",
       menu_open: "فتح القائمة",
       menu_close: "إغلاق القائمة",
@@ -1275,6 +1285,7 @@
      ------------------------------------------------------------------------ */
   const root = document.documentElement;
   let currentLang = DEFAULT_LANG;
+  let currentTheme = 'light';
   let currentPage = '';
   let catalogState = { filter: 'all', sort: 'featured' };
   let modalState = { id: null, variantKey: null, qty: 1, imgIndex: 0 };
@@ -1529,6 +1540,12 @@
     return '<div class="lang-switch' + (extraClass ? ' ' + extraClass : '') + '" role="group" aria-label="' + esc(t('lang_group_aria')) + '">' + buttons + '</div>';
   }
 
+  function themeToggleHTML() {
+    const dark = currentTheme === 'dark';
+    const label = dark ? t('theme_to_light') : t('theme_to_dark');
+    return '<button type="button" class="theme-toggle" data-theme-toggle aria-label="' + esc(label) + '" title="' + esc(label) + '" aria-pressed="' + (dark ? 'true' : 'false') + '">' + icon(dark ? 'sun' : 'moon') + '</button>';
+  }
+
   function renderChrome() {
     const headerRoot = document.querySelector('[data-site-header]');
     const footerRoot = document.querySelector('[data-site-footer]');
@@ -1548,10 +1565,11 @@
         '<div class="topbar"><div class="container topbar__inner"><span class="topbar__dot" aria-hidden="true"></span><p>' + esc(t('topbar')) + '</p><span class="topbar__dot" aria-hidden="true"></span></div></div>' +
         '<header class="site-header' + (window.scrollY > 8 ? ' is-scrolled' : '') + '" id="site-header">' +
           '<div class="container site-header__inner">' +
-            '<a class="brand" href="index.html" aria-label="' + esc(t('brand_home_aria')) + '"><img class="brand__logo" src="images/logo.svg" alt="IBRAHIM Natural Honey" width="200" height="54"></a>' +
+            '<a class="brand" href="index.html" aria-label="' + esc(t('brand_home_aria')) + '"><img class="brand__logo" src="images/logo.svg" data-logo data-logo-light="images/logo.svg" data-logo-dark="images/logo-light.svg" alt="IBRAHIM Natural Honey" width="200" height="54"></a>' +
             '<nav class="site-nav" aria-label="' + esc(t('nav_aria')) + '">' + desktopLinks + '</nav>' +
             '<div class="site-header__actions">' +
               langSwitchHTML('') +
+              themeToggleHTML() +
               '<a class="header-cart" href="panier.html" aria-label="' + esc(t('cart_aria')) + '">' + icon('bag') + '<span class="cart-badge" data-cart-count hidden>0</span></a>' +
               '<button type="button" class="menu-toggle" data-menu-toggle aria-label="' + esc(t('menu_open')) + '" aria-expanded="false" aria-controls="mobile-menu">' + icon('menu') + '</button>' +
             '</div>' +
@@ -1561,7 +1579,7 @@
           '<div class="mobile-menu__overlay" data-menu-close></div>' +
           '<div class="mobile-menu__panel" role="dialog" aria-modal="true" aria-label="' + esc(t('nav_aria')) + '">' +
             '<div class="mobile-menu__head">' +
-              '<a class="brand" href="index.html" aria-label="' + esc(t('brand_home_aria')) + '"><img class="brand__logo" src="images/logo.svg" alt="IBRAHIM Natural Honey" width="170" height="46"></a>' +
+              '<a class="brand" href="index.html" aria-label="' + esc(t('brand_home_aria')) + '"><img class="brand__logo" src="images/logo.svg" data-logo data-logo-light="images/logo.svg" data-logo-dark="images/logo-light.svg" alt="IBRAHIM Natural Honey" width="170" height="46"></a>' +
               '<button type="button" class="icon-btn" data-menu-close aria-label="' + esc(t('menu_close')) + '">' + icon('close') + '</button>' +
             '</div>' +
             '<nav class="mobile-nav" aria-label="' + esc(t('nav_aria')) + '">' + mobileLinks +
@@ -1714,10 +1732,57 @@
     root.dir = lang === 'ar' ? 'rtl' : 'ltr';
     storageSet(LANG_KEY, lang);
     renderChrome();
+    applyTheme(currentTheme, false);
     applyConfig();
     applyTranslations();
     refreshPage();
     updateCartBadge(false);
+  }
+
+  /* ------------------------------------------------------------------------
+     9 bis. THÈME (jour / nuit)
+     ------------------------------------------------------------------------ */
+  function getInitialTheme() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('theme');
+      if (q === 'light' || q === 'dark') {
+        storageSet(THEME_KEY, q);
+        return q;
+      }
+    } catch (e) { /* URLSearchParams indisponible */ }
+    const saved = storageGet(THEME_KEY);
+    if (saved === 'light' || saved === 'dark') return saved;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function syncThemeUI() {
+    const dark = currentTheme === 'dark';
+    const label = dark ? t('theme_to_light') : t('theme_to_dark');
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+      btn.innerHTML = icon(dark ? 'sun' : 'moon');
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+      btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    });
+    document.querySelectorAll('img[data-logo]').forEach(function (img) {
+      const next = dark ? img.dataset.logoDark : img.dataset.logoLight;
+      if (next && img.getAttribute('src') !== next) img.setAttribute('src', next);
+    });
+  }
+
+  function applyTheme(theme, persist) {
+    currentTheme = theme === 'dark' ? 'dark' : 'light';
+    root.setAttribute('data-theme', currentTheme);
+    root.style.colorScheme = currentTheme;
+    if (persist) storageSet(THEME_KEY, currentTheme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', currentTheme === 'dark' ? '#120c08' : '#1e1009');
+    syncThemeUI();
+  }
+
+  function toggleTheme() {
+    applyTheme(currentTheme === 'dark' ? 'light' : 'dark', true);
   }
 
   /* ------------------------------------------------------------------------
@@ -2468,6 +2533,11 @@
       const target = e.target instanceof Element ? e.target : null;
       if (!target) return;
 
+      if (target.closest('[data-theme-toggle]')) {
+        toggleTheme();
+        return;
+      }
+
       const langBtn = target.closest('[data-lang]');
       if (langBtn) {
         e.preventDefault();
@@ -2619,6 +2689,26 @@
       if (window.innerWidth > 1060) closeMenu(false);
     });
 
+    window.addEventListener('storage', function (e) {
+      if (e.key === THEME_KEY && (e.newValue === 'dark' || e.newValue === 'light')) {
+        if (e.newValue !== currentTheme) applyTheme(e.newValue, false);
+      } else if (e.key === LANG_KEY) {
+        const next = LANGS.indexOf(e.newValue) !== -1 ? e.newValue : DEFAULT_LANG;
+        if (next !== currentLang) setLang(next);
+      }
+    });
+
+    if (window.matchMedia) {
+      const mq = window.matchMedia('(prefers-color-scheme: dark)');
+      const onSchemeChange = function (e) {
+        const saved = storageGet(THEME_KEY);
+        if (saved === 'dark' || saved === 'light') return;
+        applyTheme(e.matches ? 'dark' : 'light', false);
+      };
+      if (mq.addEventListener) mq.addEventListener('change', onSchemeChange);
+      else if (mq.addListener) mq.addListener(onSchemeChange);
+    }
+
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
         const menu = document.getElementById('mobile-menu');
@@ -2632,11 +2722,13 @@
     currentPage = (body && body.dataset.page) || 'home';
 
     currentLang = getInitialLang();
+    currentTheme = getInitialTheme();
     root.lang = currentLang;
     root.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
     root.classList.add('js');
 
     renderChrome();
+    applyTheme(currentTheme, false);
     applyConfig();
     hydrateIcons(document);
     applyTranslations();

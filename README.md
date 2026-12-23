@@ -59,21 +59,21 @@ Tout se règle dans l'objet `CONFIG` en haut de `js/script.js` :
 
 ```js
 const CONFIG = {
-  whatsappNumber: '212600000000',   // format international, sans « + » ni espaces
-  phoneDisplay: '+212 6 00 00 00 00',
-  phoneHref: 'tel:+212600000000',
-  email: 'contact@ibrahimhoney.ma',
-  instagram: 'https://www.instagram.com/',
-  facebook: 'https://www.facebook.com/',
+  whatsappNumber: '212642842069',   // format international, sans « + » ni espaces
+  phoneDisplay: '+212 6 42 84 20 69',
+  phoneHref: 'tel:+212642842069',
+  email: 'contact@ibrahimhoney.ma', // à remplacer par l'e-mail réel
+  instagram: 'https://www.instagram.com/', // à remplacer par le compte IBRAHIM
+  facebook: 'https://www.facebook.com/',   // à remplacer par la page IBRAHIM
   freeShippingThreshold: 500,       // DH
   shippingFee: 45,                  // DH
   maxQty: 20
 };
 ```
 
-Les liens WhatsApp statiques portent l'attribut `data-wa-link`, les téléphones/e-mails `data-config` et `data-config-href` : ils sont mis à jour automatiquement au chargement à partir de `CONFIG`. Par sécurité, remplacez aussi le numéro de secours `212600000000` dans les attributs `href` de `contact.html`, `produits.html` et du pied de page (généré par `script.js`).
+Les liens WhatsApp statiques portent l'attribut `data-wa-link`, les téléphones/e-mails `data-config` et `data-config-href` : ils sont mis à jour automatiquement au chargement à partir de `CONFIG`. Le numéro réel **+212 642 84 20 69** (`212642842069`) est déjà renseigné dans `CONFIG` et dans les attributs `href` de secours de `contact.html` et `produits.html`.
 
-> **Important :** le numéro `212600000000` et l'adresse `contact@ibrahimhoney.ma` sont des valeurs d'exemple. Remplacez-les par vos vraies coordonnées avant la mise en ligne.
+> **À compléter :** l'adresse `contact@ibrahimhoney.ma`, les liens Instagram et Facebook, ainsi que l'adresse postale affichée dans le pied de page (Marrakech) sont encore des valeurs d'exemple à remplacer par les vraies coordonnées.
 
 ### b) Ajouter ou modifier un produit — `js/script.js`
 

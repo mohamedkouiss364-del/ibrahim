@@ -11,9 +11,9 @@
      ------------------------------------------------------------------------ */
   const CONFIG = {
     // Numéro WhatsApp au format international, sans « + » ni espaces (ex. 212612345678)
-    whatsappNumber: '212600000000',
-    phoneDisplay: '+212 6 00 00 00 00',
-    phoneHref: 'tel:+212600000000',
+    whatsappNumber: '212642842069',
+    phoneDisplay: '+212 6 42 84 20 69',
+    phoneHref: 'tel:+212642842069',
     email: 'contact@ibrahimhoney.ma',
     instagram: 'https://www.instagram.com/',
     facebook: 'https://www.facebook.com/',

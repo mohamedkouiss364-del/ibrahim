@@ -2,7 +2,9 @@
 
 **Tagline :** أصالة الطبيعة في كل قطرة — *L'authenticité de la nature dans chaque goutte.* — *The authenticity of nature in every drop.*
 
-Boutique en ligne statique et trilingue (français par défaut, anglais, arabe RTL) pour la marque marocaine de miel artisanal **IBRAHIM**. Aucun serveur ni base de données n'est requis : le panier est stocké dans le navigateur et les commandes sont envoyées via WhatsApp.
+Boutique en ligne statique et trilingue (français par défaut, anglais, arabe RTL) pour la marque marocaine de miel naturel **IBRAHIM**. Aucun serveur ni base de données n'est requis : le panier est stocké dans le navigateur et les commandes sont envoyées via WhatsApp.
+
+Le site ne présente que du contenu réel et vérifiable : un seul produit (le **Trio de Miels Bruts**, 300 DH), la livraison gratuite dans toutes les villes du Maroc, le paiement à la livraison uniquement, l'adresse à Rabat (Quartier Takaddoum) et l'ouverture 7 jours sur 7 de 9h à 19h.
 
 ---
 
@@ -26,35 +28,32 @@ Le site est publié sur **GitHub Pages** : **https://mohamedkouiss364-del.github
 
 ```
 IBRAHIM/
-├── index.html          Accueil (hero, collection, histoire, savoir-faire, témoignages, coffret trio)
-├── produits.html       Catalogue filtrable et triable + fiche produit (modale)
-├── apropos.html        À propos (manifeste, chiffres, valeurs, parcours, galerie)
+├── index.html          Accueil (hero, bandeau de confiance, Trio, comment commander, contact WhatsApp)
+├── produits.html       Fiche du Trio (carte produit + modale aperçu rapide)
+├── apropos.html        À propos (notre produit, chiffres réels, services, citation)
 ├── contact.html        Coordonnées, formulaire WhatsApp, FAQ
-├── panier.html         Panier (quantités, livraison, total, produits suggérés)
-├── commande.html       Finalisation de commande + confirmation
-├── css/style.css       Feuille de styles complète (responsive, RTL, accessibilité)
-├── js/script.js        Toute la logique : traductions, catalogue, panier, commande, navigation
+├── panier.html         Panier (quantités, livraison gratuite, total)
+├── commande.html       Finalisation de commande (COD uniquement) + confirmation
+├── css/style.css       Feuille de styles complète (responsive, RTL, mode nuit)
+├── js/script.js        Toute la logique : traductions, produit, panier, commande, navigation
 ├── fonts/              Polices auto-hébergées (.woff2) : Cormorant Garamond, Manrope, Tajawal
-├── images/             Logo, favicon, photos produits et ambiance
+├── images/             Logo, favicon et photos réelles du Trio
 └── README.md
 ```
 
 ## 3. Fonctionnalités
 
-- **Trilingue FR / EN / AR (RTL)** : changement instantané depuis l'en-tête (ou le menu mobile), sans quitter la page. La langue est mémorisée (`localStorage`) et peut être forcée par URL : `index.html?lang=ar`.
+- **Trilingue FR / EN / AR (RTL)** : changement instantané depuis l'en-tête (ou le menu mobile), sans quitter la page. La langue est mémorisée (`localStorage`, clé `ibrahim_lang`) et peut être forcée par URL : `index.html?lang=ar`.
 - **Mode nuit (dark mode)** : bouton lune / soleil dans l'en-tête, mémorisé dans `localStorage` (`ibrahim_theme`), appliqué avant le premier rendu (pas de flash) sur les 6 pages, avec logo clair, boutons or et contrastes adaptés ; compatible FR / EN / AR et mobile. Sans choix enregistré, le thème suit la préférence du système (`prefers-color-scheme`) ; il peut être forcé par URL : `index.html?theme=dark` ou `?theme=light`. Le `meta theme-color` suit également le thème.
-- **Catalogue** : 7 produits (six miels floraux, de montagne et rares, et le **coffret trio réel à 300 DH**), filtres par catégorie, tri (recommandés, prix croissant/décroissant, note). Chaque fiche s'ouvre dans une modale avec choix du format (250 g, 500 g, 1 kg ou coffret trio), galerie de photos pour le trio, quantité (max. 20) et total calculé en direct.
-- **Panier** : quantités, suppression, vidage, sous-total, frais de livraison et total mis à jour en direct.
-  - **Livraison offerte dès 500 DH**, sinon **45 DH** partout au Maroc.
-  - Barre de progression vers la livraison gratuite et produits suggérés.
-  - Persistance dans `localStorage` (`ibrahim_cart_v1`).
-- **Commande** : formulaire de coordonnées validé (nom, téléphone marocain, ville, adresse, note facultative, mode de paiement espèces ou virement), récapitulatif, génération d'une référence `IB-…`, envoi de la commande formatée sur WhatsApp, puis page de confirmation (conservée au rechargement via `sessionStorage`, `ibrahim_last_order_v1`). Le panier est vidé après commande.
-- **Contact** : formulaire validé qui ouvre WhatsApp avec le message prérempli + FAQ dépliable.
+- **Produit unique réel** : le **Trio de Miels Bruts** — Caroube, Sidr et Eucalyptus, 3 pots de 250 g, non filtrés et non chauffés — au prix de **300 DH**. La fiche s'ouvre dans une modale avec galerie de deux photos réelles, quantité (max. 20) et total calculé en direct.
+- **Panier** : quantités, suppression, vidage, sous-total, **livraison gratuite (0 DH) partout au Maroc** et total mis à jour en direct. Persistance dans `localStorage` (`ibrahim_cart_v1`).
+- **Commande** : formulaire de coordonnées validé (**prénom**, **nom de famille**, téléphone marocain, **ville / province / préfecture** à choisir dans la liste complète des 12 régions et 75 préfectures et provinces du Maroc, **adresse** et **note facultative**), **paiement à la livraison uniquement (espèces à la réception, aucun paiement en ligne)**, récapitulatif, génération d'une référence `IB-…`, envoi de la commande formatée sur WhatsApp, puis page de confirmation (conservée au rechargement via `sessionStorage`, `ibrahim_last_order_v1`). Le panier est vidé après commande.
+- **Contact** : coordonnées réelles (WhatsApp, téléphone, adresse à Rabat, horaires 7j/7 de 9h à 19h), formulaire validé qui ouvre WhatsApp avec le message prérempli, FAQ dépliable.
 - **Accessibilité & finitions** : lien d'évitement, navigation clavier, `aria-*`, focus visible, animations désactivées avec `prefers-reduced-motion`, images `loading="lazy"`, favicon et logo vectoriels.
 
 ## 4. Personnalisation
 
-### a) Coordonnées et livraison — `js/script.js`
+### a) Coordonnées — `js/script.js`
 
 Tout se règle dans l'objet `CONFIG` en haut de `js/script.js` :
 
@@ -63,30 +62,27 @@ const CONFIG = {
   whatsappNumber: '212642842069',   // format international, sans « + » ni espaces
   phoneDisplay: '+212 6 42 84 20 69',
   phoneHref: 'tel:+212642842069',
-  email: 'contact@ibrahimhoney.ma', // à remplacer par l'e-mail réel
-  instagram: 'https://www.instagram.com/', // à remplacer par le compte IBRAHIM
-  facebook: 'https://www.facebook.com/',   // à remplacer par la page IBRAHIM
-  freeShippingThreshold: 500,       // DH
-  shippingFee: 45,                  // DH
-  maxQty: 20
+  maxQty: 20 // quantité maximale par article
 };
 ```
 
-Les liens WhatsApp statiques portent l'attribut `data-wa-link`, les téléphones/e-mails `data-config` et `data-config-href` : ils sont mis à jour automatiquement au chargement à partir de `CONFIG`. Le numéro réel **+212 642 84 20 69** (`212642842069`) est déjà renseigné dans `CONFIG` et dans les attributs `href` de secours de `contact.html` et `produits.html`.
+Les liens WhatsApp portent l'attribut `data-wa-link`, les téléphones `data-config` et `data-config-href` : ils sont mis à jour automatiquement au chargement à partir de `CONFIG`. Le numéro **+212 642 84 20 69** (`212642842069`) est déjà renseigné dans `CONFIG` et dans les attributs `href` de secours des pages.
 
-> **À compléter :** l'adresse `contact@ibrahimhoney.ma`, les liens Instagram et Facebook, ainsi que l'adresse postale affichée dans le pied de page (Marrakech) sont encore des valeurs d'exemple à remplacer par les vraies coordonnées.
+L'adresse affichée est **Quartier Takaddoum, Rabat, Maroc** (clé `footer_address` dans `I18N`). Les horaires sont **7 jours sur 7, de 9h à 19h** (clés `footer_hours`, `hours_value`, `ci_hours_hint`). La livraison est gratuite partout au Maroc et le paiement se fait uniquement en espèces à la livraison : ces informations sont directement intégrées dans les textes de `I18N` et dans `cartDetails()`.
 
-### b) Ajouter ou modifier un produit — `js/script.js`
+### b) Modifier le produit — `js/script.js`
 
-1. Ajoutez une entrée dans le tableau `PRODUCTS` (identifiant, image, catégorie `floral` / `mountain` / `rare` / `gift`, note, nombre d'avis, badge éventuel, variantes et prix en DH).
-2. Ajoutez la photo correspondante dans `images/`. Pour plusieurs photos dans la fiche produit, ajoutez un tableau `gallery: ['images/photo-1.jpg', 'images/photo-2.jpg']` (la première photo sert de vignette sur la carte, les suivantes s'affichent en miniatures dans la modale) ; `w` et `h` permettent d'indiquer les dimensions réelles de l'image (par défaut 900 × 1125).
-3. Renseignez les textes dans `I18N.fr`, `I18N.en` et `I18N.ar` avec les clés `p_<id>_name`, `p_<id>_notes`, `p_<id>_origin`, `p_<id>_desc`.
+1. Le tableau `PRODUCTS` contient une seule entrée, `trio` : image `images/product-trio-2.jpg`, galerie `['images/product-trio-2.jpg', 'images/product-trio-1.jpg']`, dimensions 1024 × 1280, catégorie `gift`, badge `badge_raw`, variante unique `trio` (3 × 250 g) à **300 DH**.
+2. Pour ajouter un futur produit réel : ajoutez une entrée dans `PRODUCTS` (identifiant, image, catégorie `floral` / `mountain` / `rare` / `gift`, badge éventuel, variantes et prix en DH) et sa photo dans `images/`. Pour plusieurs photos dans la fiche produit, ajoutez un tableau `gallery` (la première photo sert de vignette sur la carte, les suivantes s'affichent en miniatures dans la modale) ; `w` et `h` indiquent les dimensions réelles de l'image.
+3. Renseignez les textes dans `I18N.fr`, `I18N.en` et `I18N.ar` avec les clés `p_<id>_name`, `p_<id>_notes`, `p_<id>_origin`, `p_<id>_desc` (ainsi que `fmt_<variante>` pour les formats).
 
-> Le produit `trio` (« Trio de Miels Bruts » — Caroube, Sidr, Eucalyptus, 3 × 250 g, **300 DH**) est le produit réel fourni par la marque : il utilise `images/product-trio-2.jpg` (vignette) et `images/product-trio-1.jpg` (2ᵉ photo de la modale). Les six autres produits sont des exemples à remplacer par les futurs produits réels (photos, prix, textes).
+> Les deux photos `images/product-trio-1.jpg` et `images/product-trio-2.jpg` sont les photos réelles du produit fournies par la marque. Aucun autre visuel produit n'est utilisé.
 
 ### c) Traductions et textes
 
-Tous les textes du site sont centralisés dans l'objet `I18N` (`fr`, `en`, `ar`) de `js/script.js`. Les pages HTML utilisent `data-i18n`, `data-i18n-html`, `data-i18n-placeholder`, `data-i18n-aria` et `data-i18n-alt`. Pour changer le numéro de téléphone affiché ou l'adresse, modifiez `I18N.*.footer_address` / `hours_value` si besoin.
+Tous les textes du site sont centralisés dans l'objet `I18N` (`fr`, `en`, `ar`) de `js/script.js`. Les pages HTML utilisent `data-i18n`, `data-i18n-html`, `data-i18n-placeholder`, `data-i18n-aria` et `data-i18n-alt`. Pour modifier l'adresse ou les horaires, mettez à jour `footer_address` et `hours_value` dans les trois langues.
+
+La liste des villes proposées à la commande se trouve dans `MA_REGIONS` (`js/script.js`) : 12 régions, chacune avec ses préfectures et provinces (noms en français, anglais et arabe). Chaque option est regroupée par région dans le menu déroulant « Ville / Province / Préfecture ».
 
 ### d) Identité visuelle
 
@@ -97,11 +93,11 @@ Tous les textes du site sont centralisés dans l'objet `I18N` (`fr`, `en`, `ar`)
 ## 5. Crédits
 
 - **Polices** (Google Fonts, licence SIL Open Font License 1.1, auto-hébergées) : Cormorant Garamond, Manrope, Tajawal.
-- **Photographies** : `images/product-trio-1.jpg` et `product-trio-2.jpg` sont les photos réelles du produit fournies par la marque. Les autres visuels proviennent de [Pexels](https://www.pexels.com) (licence Pexels) — photographes : Adonyi Gábor, Nothing Ahead, Elif Plaku, Deeana Arts, Natalia Olivera, Rachel Claire, Ekaterina Belinskaya. Identifiants Pexels : 39004453, 34301120, 17027089, 35282122. Pensez à remplacer ces visuels par vos propres photos de ruches et de pots pour une authenticité maximale.
+- **Photographies** : `images/product-trio-1.jpg` et `images/product-trio-2.jpg` sont les photos réelles du produit fournies par la marque. Aucune photo de stock n'est utilisée.
 - **Icônes** : SVG dessinées sur mesure dans `js/script.js`.
 
 ## 6. Limites et mise en production
 
-- Site **100 % front-end** : aucune commande n'est enregistrée sur un serveur, aucun paiement en ligne n'est encaissé. La commande est transmise via WhatsApp et confirmée manuellement.
+- Site **100 % front-end** : aucune commande n'est enregistrée sur un serveur, aucun paiement en ligne n'est encaissé. La commande est transmise via WhatsApp et confirmée manuellement ; le paiement se fait en espèces à la livraison.
 - Pour encaisser des paiements en ligne ou gérer un stock, connectez le formulaire de `commande.html` à un back-end ou à un service de paiement (CMI, Stripe, etc.).
 - Pensez à héberger le dossier sur un hébergeur statique (Netlify, Vercel, GitHub Pages, hébergement mutualisé) en HTTPS.

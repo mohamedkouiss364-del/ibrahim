@@ -6111,3 +6111,93 @@ html[lang="ar"] .confirmation-meta strong {
 [data-theme="dark"] .confirmation-meta span {
   color: var(--d-heading);
 }
+
+/* ==========================================================================
+   CONTENU RÉEL UNIQUEMENT — Trio, COD, livraison gratuite partout au Maroc
+   ========================================================================== */
+.hero__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin-top: 32px;
+}
+
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(255, 252, 246, 0.74);
+  border: 1px solid rgba(211, 154, 52, 0.32);
+  box-shadow: 0 6px 18px rgba(43, 24, 14, 0.06);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--brown-900);
+}
+
+.hero__badge [data-icon] {
+  width: 18px;
+  height: 18px;
+  color: var(--gold-600);
+}
+
+.hero__badge svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+html[lang="ar"] .hero__badge {
+  font-family: var(--font-ar);
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 9px 16px;
+}
+
+[data-theme="dark"] .hero__badge {
+  background: rgba(27, 18, 12, 0.8);
+  border-color: rgba(231, 181, 81, 0.3);
+  color: var(--d-heading);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .hero__badge [data-icon] {
+  color: var(--gold-300);
+}
+
+/* Carte produit unique centrée (un seul produit réel : le Trio) */
+.product-grid--single {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 440px;
+  margin-inline: auto;
+}
+
+.product-card__price {
+  flex-wrap: nowrap;
+}
+
+.product-card__price small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Bloc CTA : horaires d'ouverture à la place d'un prix */
+.cta-card__price--hours small {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 0.8rem;
+}
+
+/* Formulaire de commande : liste déroulante des villes / provinces */
+.field .select-wrap select {
+  padding-inline: 15px 42px;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+
+.field .select-wrap [data-icon] {
+  display: inline-flex;
+}

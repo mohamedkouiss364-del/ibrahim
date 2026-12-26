@@ -6201,3 +6201,109 @@ html[lang="ar"] .hero__badge {
 .field .select-wrap [data-icon] {
   display: inline-flex;
 }
+
+/* ==========================================================================
+   EXPÉRIENCE 3D — scène Three.js du hero + inclinaison 3D des cartes
+   ========================================================================== */
+.hero__stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-out);
+}
+
+.hero__canvas.is-ready {
+  opacity: 1;
+}
+
+.hero__grid {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 980px) {
+  .hero__stage {
+    inset: auto 0 0 0;
+    height: clamp(380px, 58vw, 540px);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
+  }
+
+  .hero__canvas.is-ready {
+    opacity: 0.72;
+  }
+}
+
+[data-theme="dark"] .hero__canvas.is-ready {
+  opacity: 0.94;
+}
+
+@media (max-width: 980px) {
+  [data-theme="dark"] .hero__canvas.is-ready {
+    opacity: 0.8;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero__visual {
+    transform-style: preserve-3d;
+    transition: transform 0.5s var(--ease-out);
+    will-change: transform;
+  }
+
+  .js .hero__visual.is-tilting {
+    transform: perspective(1100px) rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg));
+    transition: transform 0.12s linear;
+  }
+
+  .hero__frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(420px circle at var(--glare-x, 72%) var(--glare-y, 18%), rgba(255, 249, 229, 0.5), transparent 58%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    mix-blend-mode: soft-light;
+  }
+
+  .hero__visual.is-tilting .hero__frame::after {
+    opacity: 0.95;
+  }
+
+  .product-card {
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  .js .product-card.is-tilting {
+    transform: perspective(950px) rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg)) translateY(-6px);
+    transition: transform 0.1s linear, box-shadow 0.45s var(--ease-out), border-color 0.3s ease;
+  }
+
+  .product-card__media::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(320px circle at var(--glare-x, 50%) var(--glare-y, 50%), rgba(255, 250, 236, 0.58), transparent 62%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    mix-blend-mode: soft-light;
+  }
+
+  .product-card.is-tilting .product-card__media::before {
+    opacity: 0.9;
+  }
+}

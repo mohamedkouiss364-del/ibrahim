@@ -45,6 +45,9 @@
     <!-- ===================== HERO ===================== -->
     <section class="hero">
       <div class="hero__bg" aria-hidden="true"></div>
+      <div class="hero__stage" id="hero-3d-stage" aria-hidden="true">
+        <canvas class="hero__canvas" id="hero-3d"></canvas>
+      </div>
       <div class="container hero__grid">
         <div class="hero__content" data-reveal="left">
           <span class="eyebrow" data-i18n="hero_eyebrow">Miel naturel du Maroc</span>
@@ -222,5 +225,7 @@
 
   <div class="site-footer-root" data-site-footer></div>
   <script src="js/script.js" defer></script>
+  <script src="js/vendor/three.min.js" defer></script>
+  <script src="js/three-hero.js" defer></script>
 </body>
 </html>

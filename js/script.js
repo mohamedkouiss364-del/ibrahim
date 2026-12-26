@@ -2374,6 +2374,63 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     18. EFFET 3D — inclinaison légère du visuel hero et des cartes produit
+     ------------------------------------------------------------------------ */
+  function initTilt3D() {
+    if (!window.matchMedia) return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let active = null;
+
+    function resetTilt(el) {
+      if (!el) return;
+      el.classList.remove('is-tilting');
+      el.style.removeProperty('--tilt-rx');
+      el.style.removeProperty('--tilt-ry');
+      el.style.removeProperty('--glare-x');
+      el.style.removeProperty('--glare-y');
+    }
+
+    function applyTilt(el, e) {
+      const rect = el.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const px = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const py = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+      const max = el.classList.contains('hero__visual') ? 3.2 : 6.5;
+      const rx = (0.5 - py) * max * 2;
+      const ry = (px - 0.5) * max * 2;
+      el.style.setProperty('--tilt-rx', rx.toFixed(2) + 'deg');
+      el.style.setProperty('--tilt-ry', ry.toFixed(2) + 'deg');
+      el.style.setProperty('--glare-x', (px * 100).toFixed(1) + '%');
+      el.style.setProperty('--glare-y', (py * 100).toFixed(1) + '%');
+      if (!el.classList.contains('is-tilting')) el.classList.add('is-tilting');
+    }
+
+    document.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
+      const target = e.target instanceof Element ? e.target.closest('.hero__visual, .product-card') : null;
+      if (active && active !== target) {
+        resetTilt(active);
+        active = null;
+      }
+      if (!target) return;
+      active = target;
+      applyTilt(target, e);
+    }, { passive: true });
+
+    function clearActive() {
+      if (active) resetTilt(active);
+      active = null;
+    }
+
+    document.addEventListener('pointerout', function (e) {
+      if (!e.relatedTarget) clearActive();
+    }, { passive: true });
+    window.addEventListener('blur', clearActive);
+  }
+
   function init() {
     const body = document.body;
     currentPage = (body && body.dataset.page) || 'home';
@@ -2413,6 +2470,7 @@
 
     bindEvents();
     initReveals(document);
+    initTilt3D();
     handleScroll();
   }
 

@@ -1,9 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /admin.html
-Disallow: /admin-assets/
-Disallow: /manifest-admin.webmanifest
-Disallow: /sw-admin.js
-Disallow: /backend/
 
-Sitemap: https://mohamedkouiss364-del.github.io/ibrahim/sitemap.xml
+Sitemap: https://ibrahimhoney.github.io/sitemap.xml

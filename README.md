@@ -36,6 +36,8 @@ IBRAHIM/
 ├── contact.html        Coordonnées, formulaire WhatsApp, FAQ
 ├── panier.html         Panier (quantités, livraison gratuite, total)
 ├── commande.html       Finalisation de commande (COD uniquement) + confirmation
+├── robots.txt          Directives d'indexation (admin exclu) + lien vers le sitemap
+├── sitemap.xml         Plan de site XML des 6 pages publiques
 ├── admin.html          Espace admin (PWA installable sur iPhone/Android, noindex)
 ├── manifest-admin.webmanifest  Manifest PWA de l'espace admin
 ├── sw-admin.js         Service Worker de la coque admin (hors-ligne)
@@ -52,13 +54,13 @@ IBRAHIM/
 ├── js/three-hero.js    Scène 3D du hero (alvéoles dorées, gouttes, bulles, poussière)
 ├── js/vendor/          Three.js r149 auto-hébergé (licence MIT, aucun CDN)
 ├── fonts/              Polices auto-hébergées (.woff2) : Cormorant Garamond, Manrope, Tajawal
-├── images/             Logo, favicon et photos réelles du Trio
+├── images/             Logos, favicon, icône Apple 180×180 et photos réelles du Trio
 └── README.md
 ```
 
 ## 3. Fonctionnalités
 
-- **Trilingue FR / EN / AR (RTL)** : changement instantané depuis l'en-tête (ou le menu mobile), sans quitter la page. La langue est mémorisée (`localStorage`, clé `ibrahim_lang`) et peut être forcée par URL : `index.html?lang=ar`.
+- **Trilingue FR / EN / AR (RTL)** : changement instantané depuis l'en-tête (ou le menu mobile), sans quitter la page. La langue est mémorisée (`localStorage`, clé `ibrahim_lang`) et peut être forcée par URL : `index.html?lang=ar`. Le titre, la `meta description`, les balises de partage (`og:description`, `twitter:description`) et le libellé des fils d'Ariane sont traduits automatiquement dans la langue active (clés `meta_desc_*` et `breadcrumb_aria`).
 - **Mode nuit (dark mode)** : bouton lune / soleil dans l'en-tête, mémorisé dans `localStorage` (`ibrahim_theme`), appliqué avant le premier rendu (pas de flash) sur toutes les pages (y compris l'espace admin), avec logo clair, boutons or et contrastes adaptés ; compatible FR / EN / AR et mobile. Sans choix enregistré, le thème suit la préférence du système (`prefers-color-scheme`) ; il peut être forcé par URL : `index.html?theme=dark` ou `?theme=light`. Le `meta theme-color` suit également le thème.
 - **Produit unique réel** : le **Trio de Miels Bruts** — Caroube, Sidr et Eucalyptus, 3 pots de 250 g, non filtrés et non chauffés — au prix de **300 DH**. La fiche s'ouvre dans une modale avec galerie de deux photos réelles, quantité (max. 20) et total calculé en direct.
 - **Expérience 3D** : scène WebGL Three.js locale dans le hero (alvéoles dorées, gouttes de miel, bulles et poussière lumineuse) avec parallaxe au survol, adaptée au mode nuit et au RTL ; inclinaison 3D avec reflet sur le visuel du hero et les cartes produit. Three.js est auto-hébergé (aucun appel externe, aucun coût), la scène est allégée sur mobile, figée sur une pose fixe avec `prefers-reduced-motion` et ignorée proprement si WebGL n'est pas disponible.
@@ -66,7 +68,8 @@ IBRAHIM/
 - **Commande** : formulaire de coordonnées validé (**prénom**, **nom de famille**, téléphone marocain, **ville / province / préfecture** à choisir dans la liste complète des 12 régions et 75 préfectures et provinces du Maroc, **adresse** et **note facultative**), **paiement à la livraison uniquement (espèces à la réception, aucun paiement en ligne)**, récapitulatif, génération d'une référence `IB-…`, envoi de la commande formatée sur WhatsApp, puis page de confirmation (conservée au rechargement via `sessionStorage`, `ibrahim_last_order_v1`). Le panier est vidé après commande.
 - **Contact** : coordonnées réelles (WhatsApp, téléphone, adresse à Rabat, horaires 7j/7 de 9h à 19h), formulaire validé qui ouvre WhatsApp avec le message prérempli, FAQ dépliable.
 - **Application admin gratuite (PWA) + alertes instantanées** : `admin.html` est une application installable sur iPhone/iPad (Safari → Partager → « Sur l'écran d'accueil ») et sur Android, protégée par une clé privée, qui liste les commandes, permet de changer leur statut (nouvelle, confirmée, expédiée, livrée, annulée), d'appeler / WhatsApp / copier l'adresse du client et d'envoyer une notification de test. Elle s'appuie sur un backend **100 % gratuit** : Google Apps Script + Google Sheets (modèle dans `backend/ibrahim-orders.gs`). À chaque commande validée sur le site, le backend enregistre la commande dans le classeur, envoie une alerte **ntfy.sh** (notification instantanée sur iPhone même application fermée via l'app gratuite ntfy) et un **e-mail** au propriétaire. Détails complets à la section 4 e).
-- **Accessibilité & finitions** : lien d'évitement, navigation clavier, `aria-*`, focus visible, animations désactivées avec `prefers-reduced-motion`, images `loading="lazy"`, favicon et logo vectoriels.
+- **Référencement (SEO) & partage** : chaque page publique possède une URL canonique absolue, des balises Open Graph et Twitter Card avec image absolue (1024 × 1280), un fil d'Ariane et des données structurées JSON-LD valides (Organization, WebSite, Product avec l'offre à 300 MAD, BreadcrumbList — uniquement des informations réelles, sans avis ni note). `robots.txt` autorise le site public et exclut l'espace admin ; `sitemap.xml` liste les 6 pages publiques. En cas de changement de domaine, remplacez l'URL de base `https://mohamedkouiss364-del.github.io/ibrahim/` dans les balises canonical/Open Graph, les blocs JSON-LD, `robots.txt` et `sitemap.xml`.
+- **Accessibilité & finitions** : lien d'évitement vers `<main id="main" tabindex="-1">`, hiérarchie de titres cohérente (h1 → h2), repères ARIA (en-tête, navigation principale et navigation mobile aux libellés distincts, contenu principal, pied de page), contrastes conformes WCAG AA (texte ≥ 4,5:1 en clair comme en sombre, y compris dans l'espace admin), navigation clavier, `aria-*`, focus visible, animations désactivées avec `prefers-reduced-motion`, images `loading="lazy"`, favicon et logo vectoriels, icône Apple carrée 180 × 180 (`images/apple-touch-icon.png`).
 
 ## 4. Personnalisation
 
@@ -97,14 +100,14 @@ L'adresse affichée est **Quartier Takaddoum, Rabat, Maroc** (clé `footer_addre
 
 ### c) Traductions et textes
 
-Tous les textes du site sont centralisés dans l'objet `I18N` (`fr`, `en`, `ar`) de `js/script.js`. Les pages HTML utilisent `data-i18n`, `data-i18n-html`, `data-i18n-placeholder`, `data-i18n-aria` et `data-i18n-alt`. Pour modifier l'adresse ou les horaires, mettez à jour `footer_address` et `hours_value` dans les trois langues.
+Tous les textes du site sont centralisés dans l'objet `I18N` (`fr`, `en`, `ar`) de `js/script.js`. Les pages HTML utilisent `data-i18n`, `data-i18n-html`, `data-i18n-placeholder`, `data-i18n-aria` et `data-i18n-alt`. Les attributs `data-title-key` et `data-desc-key` placés sur `<body>` choisissent le titre et la description de la page (clés `title_*` et `meta_desc_*`) ; `applyTranslations()` met à jour le titre, la `meta description` et les descriptions de partage à chaque changement de langue. Pour modifier l'adresse ou les horaires, mettez à jour `footer_address` et `hours_value` dans les trois langues.
 
 La liste des villes proposées à la commande se trouve dans `MA_REGIONS` (`js/script.js`) : 12 régions, chacune avec ses préfectures et provinces (noms en français, anglais et arabe). Chaque option est regroupée par région dans le menu déroulant « Ville / Province / Préfecture ».
 
 ### d) Identité visuelle
 
 - Palette : brun profond `#1e1009`, or `#d39a34`, ivoire `#fbf7ef`, blanc. Le **mode nuit** est géré par l'attribut `<html data-theme="dark">` : les variables de couleur sont redéfinies dans le bloc `[data-theme="dark"]` en fin de `css/style.css` (surfaces brun-noir `#120c08` → `#2a1d13`, textes crème, accents or éclaircis `#e7b660` / `#f0c672`), suivi des surcharges de composants (en-tête, cartes, modale, formulaires, FAQ, panier, confirmation…).
-- Logo : `images/logo.svg` (fond clair), `images/logo-light.svg` (fond sombre, utilisé automatiquement en mode nuit via les attributs `data-logo` / `data-logo-dark`), `images/logo-mark.svg` (symbole seul), `images/favicon.svg`. Rasters : `logo.png`, `logo-light.png`, `logo-mark.png`.
+- Logo : `images/logo.svg` (fond clair), `images/logo-light.svg` (fond sombre, utilisé automatiquement en mode nuit via les attributs `data-logo` / `data-logo-dark`), `images/logo-mark.svg` (symbole seul), `images/favicon.svg`. Rasters : `logo.png`, `logo-light.png`, `logo-mark.png`, et `images/apple-touch-icon.png` (icône Apple 180 × 180 à fond brun profond pour les raccourcis mobiles ; l'espace admin utilise sa propre icône dans `admin-assets/`).
 - L'en-tête, le menu mobile et le pied de page sont construits dans `js/script.js` (`renderChrome`).
 
 ### e) Application d'administration gratuite et alertes de commande

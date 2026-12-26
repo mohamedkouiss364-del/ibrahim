@@ -43,7 +43,7 @@
     if (!root) return;
     var s = App.state, t = App.t, esc = App.esc;
     root.innerHTML =
-      '<div class="gate"><div class="gate__wrap">' +
+      '<main class="gate"><div class="gate__wrap">' +
         '<div class="gate__top">' +
           '<img class="gate__logo" src="admin-assets/icon-192.png" alt="" width="74" height="74">' +
           '<div class="gate__brand">IBRAHIM</div>' +
@@ -67,7 +67,7 @@
           '<div class="gate__note">' + App.ic('lock') + '<span>' + esc(t('gateSecurity')) + '</span></div>' +
         '</div>' +
         '<div class="adm-foot" style="color:rgba(248,236,212,.55)">IBRAHIM Admin · v1.0</div>' +
-      '</div></div>';
+      '</div></main>';
     App.applyDoc();
   };
 
@@ -96,6 +96,7 @@
           '</div>' +
         '</div></header>' +
         '<main class="adm-main">' +
+          '<h1 class="sr-only">IBRAHIM Admin — ' + esc(t('brandSub')) + '</h1>' +
           '<div id="adm-banners" class="adm-banners"></div>' +
           '<section class="stats" id="adm-stats"></section>' +
           '<section class="toolbar">' +

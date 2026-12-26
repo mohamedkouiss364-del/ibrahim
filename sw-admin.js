@@ -5,7 +5,7 @@
    ========================================================================== */
 'use strict';
 
-var CACHE_NAME = 'ibrahim-admin-v1';
+var CACHE_NAME = 'ibrahim-admin-v2';
 var SHELL = [
   './admin.html',
   './css/admin.css',

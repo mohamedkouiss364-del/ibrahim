@@ -214,6 +214,7 @@
       /* --- Commun --- */
       skip: "Aller au contenu principal",
       topbar: "Livraison gratuite partout au Maroc · Paiement à la livraison",
+      topbar_aria: "Informations pratiques",
       nav_home: "Accueil",
       nav_products: "Nos produits",
       nav_about: "À propos",
@@ -222,6 +223,8 @@
       brand_home_aria: "IBRAHIM Natural Honey — Accueil",
       nav_aria: "Navigation principale",
       lang_group_aria: "Choisir la langue",
+      breadcrumb_aria: "Fil d'Ariane",
+      mobile_nav_aria: "Navigation mobile",
       theme_to_dark: "Activer le mode nuit",
       theme_to_light: "Passer en mode jour",
       cart_aria: "Voir mon panier",
@@ -245,6 +248,12 @@
       title_contact: "Contact — IBRAHIM Natural Honey",
       title_cart: "Mon panier — IBRAHIM Natural Honey",
       title_checkout: "Finaliser ma commande — IBRAHIM Natural Honey",
+      meta_desc_home: "IBRAHIM Natural Honey : Trio de Miels Bruts — Caroube, Sidr et Eucalyptus — en pots de 250 g, à 300 DH. Livraison gratuite partout au Maroc et paiement à la livraison.",
+      meta_desc_products: "Le Trio de Miels Bruts IBRAHIM : Caroube, Sidr et Eucalyptus, trois miels non filtrés et non chauffés en pots de 250 g, à 300 DH. Livraison gratuite partout au Maroc.",
+      meta_desc_about: "IBRAHIM Natural Honey, marque marocaine de miel naturel : Trio de Miels Bruts — Caroube, Sidr et Eucalyptus — en pots de 250 g à 300 DH. Livraison gratuite partout au Maroc, paiement à la livraison.",
+      meta_desc_contact: "Une question sur le Trio de Miels Bruts, votre commande ou la livraison ? Contactez IBRAHIM Natural Honey sur WhatsApp ou par téléphone, 7 jours sur 7 de 9h à 19h. Quartier Takaddoum, Rabat.",
+      meta_desc_cart: "Retrouvez le Trio de Miels Bruts IBRAHIM dans votre panier, ajustez la quantité et finalisez votre commande sur WhatsApp. Livraison gratuite partout au Maroc, paiement à la livraison.",
+      meta_desc_checkout: "Finalisez votre commande du Trio de Miels Bruts IBRAHIM : renseignez vos coordonnées et envoyez votre commande sur WhatsApp. Livraison gratuite partout au Maroc, paiement en espèces à la livraison.",
       /* --- Librairie --- */
       currency: "DH",
       add: "Ajouter",
@@ -469,6 +478,7 @@
       /* --- Common --- */
       skip: "Skip to main content",
       topbar: "Free delivery anywhere in Morocco · Cash on delivery",
+      topbar_aria: "Quick information",
       nav_home: "Home",
       nav_products: "Our products",
       nav_about: "About us",
@@ -477,6 +487,8 @@
       brand_home_aria: "IBRAHIM Natural Honey — Home",
       nav_aria: "Main navigation",
       lang_group_aria: "Choose language",
+      breadcrumb_aria: "Breadcrumb",
+      mobile_nav_aria: "Mobile navigation",
       theme_to_dark: "Switch to night mode",
       theme_to_light: "Switch to day mode",
       cart_aria: "View my cart",
@@ -500,6 +512,12 @@
       title_contact: "Contact — IBRAHIM Natural Honey",
       title_cart: "My cart — IBRAHIM Natural Honey",
       title_checkout: "Complete my order — IBRAHIM Natural Honey",
+      meta_desc_home: "IBRAHIM Natural Honey: the Raw Honey Trio — Carob, Sidr and Eucalyptus — in 250 g jars, for 300 MAD. Free delivery anywhere in Morocco and cash on delivery.",
+      meta_desc_products: "The IBRAHIM Raw Honey Trio: Carob, Sidr and Eucalyptus, three unfiltered and unheated honeys in 250 g jars, for 300 MAD. Free delivery anywhere in Morocco.",
+      meta_desc_about: "IBRAHIM Natural Honey, a Moroccan natural honey brand: the Raw Honey Trio — Carob, Sidr and Eucalyptus — in 250 g jars for 300 MAD. Free delivery anywhere in Morocco, cash on delivery.",
+      meta_desc_contact: "A question about the Raw Honey Trio, your order or delivery? Contact IBRAHIM Natural Honey on WhatsApp or by phone, 7 days a week from 9 am to 7 pm. Takaddoum district, Rabat.",
+      meta_desc_cart: "Find the IBRAHIM Raw Honey Trio in your cart, adjust the quantity and complete your order on WhatsApp. Free delivery anywhere in Morocco, cash on delivery.",
+      meta_desc_checkout: "Complete your IBRAHIM Raw Honey Trio order: enter your details and send your order on WhatsApp. Free delivery anywhere in Morocco, cash payment on delivery.",
       /* --- Shop --- */
       currency: "MAD",
       add: "Add",
@@ -724,6 +742,7 @@
       /* --- عام --- */
       skip: "تخطَّ إلى المحتوى الرئيسي",
       topbar: "توصيل مجاني في جميع أنحاء المغرب · الدفع عند الاستلام",
+      topbar_aria: "معلومات سريعة",
       nav_home: "الرئيسية",
       nav_products: "منتجاتنا",
       nav_about: "من نحن",
@@ -732,6 +751,8 @@
       brand_home_aria: "IBRAHIM Natural Honey — الصفحة الرئيسية",
       nav_aria: "التنقل الرئيسي",
       lang_group_aria: "اختر اللغة",
+      breadcrumb_aria: "مسار التنقل",
+      mobile_nav_aria: "التنقل على الهاتف",
       theme_to_dark: "تفعيل الوضع الليلي",
       theme_to_light: "التبديل إلى الوضع النهاري",
       cart_aria: "عرض سلة التسوق",
@@ -755,6 +776,12 @@
       title_contact: "اتصل بنا — IBRAHIM Natural Honey",
       title_cart: "سلة التسوق — IBRAHIM Natural Honey",
       title_checkout: "إتمام الطلب — IBRAHIM Natural Honey",
+      meta_desc_home: "IBRAHIM Natural Honey: ثلاثي العسل الخام — الخرنوب والسدر والأوكاليبتوس — في برطمانات 250 غ، بسعر 300 د.م. توصيل مجاني في جميع أنحاء المغرب والدفع عند الاستلام.",
+      meta_desc_products: "ثلاثي العسل الخام IBRAHIM: الخرنوب والسدر والأوكاليبتوس، ثلاثة أعسال غير مُرشّحة وغير مُسخّنة في برطمانات 250 غ، بسعر 300 د.م. توصيل مجاني في جميع أنحاء المغرب.",
+      meta_desc_about: "IBRAHIM Natural Honey، علامة مغربية للعسل الطبيعي: ثلاثي العسل الخام — الخرنوب والسدر والأوكاليبتوس — في برطمانات 250 غ بسعر 300 د.م. توصيل مجاني في جميع أنحاء المغرب والدفع عند الاستلام.",
+      meta_desc_contact: "سؤال حول ثلاثي العسل الخام أو طلبكم أو التوصيل؟ تواصلوا مع IBRAHIM Natural Honey عبر واتساب أو الهاتف، طيلة أيام الأسبوع من 9 صباحاً إلى 7 مساءً. حي التقدم، الرباط.",
+      meta_desc_cart: "جدوا ثلاثي العسل الخام IBRAHIM في سلة التسوق، عدّلوا الكمية وأتموا طلبكم عبر واتساب. توصيل مجاني في جميع أنحاء المغرب والدفع عند الاستلام.",
+      meta_desc_checkout: "أكملوا طلب ثلاثي العسل الخام IBRAHIM: أدخلوا معلوماتكم وأرسلوا طلبكم عبر واتساب. توصيل مجاني في جميع أنحاء المغرب والدفع نقداً عند الاستلام.",
       /* --- المتجر --- */
       currency: "د.م.",
       add: "أضف",
@@ -1260,7 +1287,7 @@
       }).join('');
 
       headerRoot.innerHTML =
-        '<div class="topbar"><div class="container topbar__inner"><span class="topbar__dot" aria-hidden="true"></span><p>' + esc(t('topbar')) + '</p><span class="topbar__dot" aria-hidden="true"></span></div></div>' +
+        '<section class="topbar" aria-label="' + esc(t('topbar_aria')) + '"><div class="container topbar__inner"><span class="topbar__dot" aria-hidden="true"></span><p>' + esc(t('topbar')) + '</p><span class="topbar__dot" aria-hidden="true"></span></div></section>' +
         '<header class="site-header' + (window.scrollY > 8 ? ' is-scrolled' : '') + '" id="site-header">' +
           '<div class="container site-header__inner">' +
             '<a class="brand" href="index.html" aria-label="' + esc(t('brand_home_aria')) + '"><img class="brand__logo" src="images/logo.svg" data-logo data-logo-light="images/logo.svg" data-logo-dark="images/logo-light.svg" alt="IBRAHIM Natural Honey" width="200" height="54"></a>' +
@@ -1280,7 +1307,7 @@
               '<a class="brand" href="index.html" aria-label="' + esc(t('brand_home_aria')) + '"><img class="brand__logo" src="images/logo.svg" data-logo data-logo-light="images/logo.svg" data-logo-dark="images/logo-light.svg" alt="IBRAHIM Natural Honey" width="170" height="46"></a>' +
               '<button type="button" class="icon-btn" data-menu-close aria-label="' + esc(t('menu_close')) + '">' + icon('close') + '</button>' +
             '</div>' +
-            '<nav class="mobile-nav" aria-label="' + esc(t('nav_aria')) + '">' + mobileLinks +
+            '<nav class="mobile-nav" aria-label="' + esc(t('mobile_nav_aria')) + '">' + mobileLinks +
               '<a class="mobile-nav__link' + (page === 'cart' ? ' is-active' : '') + '" href="panier.html">' + esc(t('nav_cart')) + '</a>' +
             '</nav>' +
             '<div class="mobile-menu__extra">' +
@@ -1336,8 +1363,8 @@
             '<span>' + esc(t('footer_rights')) + '</span>' +
             '<span>' + esc(t('footer_made')) + '</span>' +
           '</div>' +
-        '</footer>' +
-        '<a class="wa-fab" href="' + waLink('') + '" target="_blank" rel="noopener" aria-label="' + esc(t('wa_generic')) + '">' + icon('whatsapp') + '</a>';
+          '<a class="wa-fab" href="' + waLink('') + '" target="_blank" rel="noopener" aria-label="' + esc(t('wa_generic')) + '">' + icon('whatsapp') + '</a>' +
+        '</footer>';
     }
   }
 
@@ -1376,6 +1403,14 @@
     });
     if (document.body && document.body.dataset.titleKey) {
       document.title = t(document.body.dataset.titleKey);
+    }
+    if (document.body && document.body.dataset.descKey) {
+      const desc = t(document.body.dataset.descKey);
+      if (desc) {
+        document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]').forEach(function (m) {
+          m.setAttribute('content', desc);
+        });
+      }
     }
   }
 
@@ -1553,7 +1588,7 @@
       '</button>' +
       '<div class="product-card__body">' +
         '<div class="product-card__meta"><span>' + esc(t('cat_' + p.cat)) + '</span></div>' +
-        '<h3 class="product-card__title"><button type="button" class="linklike" data-quick-view data-product-id="' + p.id + '">' + esc(name) + '</button></h3>' +
+        '<h2 class="product-card__title"><button type="button" class="linklike" data-quick-view data-product-id="' + p.id + '">' + esc(name) + '</button></h2>' +
         '<p class="product-card__notes">' + esc(notes) + '</p>' +
         '<p class="product-card__origin">' + icon('pin') + ' ' + esc(origin) + '</p>' +
         '<div class="pills">' + pills + '</div>' +
@@ -1723,7 +1758,7 @@
       return '<li class="cart-item" data-key="' + it.key + '">' +
         '<div class="cart-item__media"><img src="' + it.product.img + '" alt="' + esc(name) + '" width="900" height="1125" loading="lazy"></div>' +
         '<div class="cart-item__info">' +
-          '<h3 class="cart-item__title"><button type="button" class="linklike" data-quick-view data-product-id="' + it.id + '" data-format="' + it.variantKey + '">' + esc(name) + '</button></h3>' +
+          '<h2 class="cart-item__title"><button type="button" class="linklike" data-quick-view data-product-id="' + it.id + '" data-format="' + it.variantKey + '">' + esc(name) + '</button></h2>' +
           '<p class="cart-item__meta">' + esc(variantLabel(it.variant)) + '</p>' +
           '<p class="cart-item__unit">' + formatPrice(it.variant.price) + ' / ' + esc(t('unit')) + '</p>' +
         '</div>' +
@@ -1750,7 +1785,7 @@
             '<button type="button" class="cart-clear" data-cart-clear>' + esc(t('cart_clear')) + '</button>' +
           '</div>' +
         '</div>' +
-        '<aside class="summary-card" aria-label="' + esc(t('summary_title')) + '">' +
+        '<section class="summary-card" aria-label="' + esc(t('summary_title')) + '">' +
           '<h2 class="summary-card__title">' + esc(t('summary_title')) + '</h2>' +
           '<div class="summary-rows">' +
             '<div class="summary-row"><span>' + esc(t('summary_subtotal')) + '</span><strong>' + formatPrice(d.subtotal) + '</strong></div>' +
@@ -1763,7 +1798,7 @@
             '<li>' + icon('check') + ' ' + esc(t('cart_perk2')) + '</li>' +
             '<li>' + icon('check') + ' ' + esc(t('cart_perk3')) + '</li>' +
           '</ul>' +
-        '</aside>' +
+        '</section>' +
       '</div>';
   }
 
@@ -1893,7 +1928,7 @@
           '<div class="radio-cards" role="radiogroup" aria-labelledby="co-step2-title">' + payCardsHTML() + '</div>' +
         '</section>' +
       '</div>' +
-      '<aside class="checkout-aside">' +
+      '<section class="checkout-aside">' +
         '<div class="summary-card">' +
           '<h2 class="summary-card__title">' + esc(t('co_summary')) + '</h2>' +
           '<ul class="order-lines">' + orderLines + '</ul>' +
@@ -1905,7 +1940,7 @@
           '<button type="submit" class="btn btn--wa btn--lg btn--full">' + icon('whatsapp') + ' ' + esc(t('co_submit')) + '</button>' +
           '<p class="form-note">' + icon('lock') + '<span>' + esc(t('co_secure')) + '</span></p>' +
         '</div>' +
-      '</aside>' +
+      '</section>' +
     '</form>';
   }
 

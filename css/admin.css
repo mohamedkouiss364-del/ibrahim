@@ -66,7 +66,7 @@
   --danger-bg: #fbe9e7;
   --success: #1f6b3b;
   --success-bg: #e6f3ea;
-  --st-new: #a86d12;
+  --st-new: #8a580b;
   --st-new-bg: #f7e7c6;
   --st-confirmed: #1f5f8b;
   --st-confirmed-bg: #e3eef7;
@@ -76,7 +76,7 @@
   --st-delivered-bg: #e3f1e7;
   --st-cancelled: #a8322a;
   --st-cancelled-bg: #f9e5e3;
-  --wa: #1f8f4e;
+  --wa: #187a47;
   --radius: 20px;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -509,8 +509,11 @@ html[lang="ar"] .gate__tag { letter-spacing: 0; font-size: 12px; }
 }
 .gate__note svg { width: 15px; height: 15px; flex: none; margin-top: 1px; }
 .gate__tools { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.gate__tools .lang-seg { background: rgba(248, 236, 212, 0.08); border-color: rgba(248, 236, 212, 0.14); }
-.gate__tools .adm-iconbtn { border-color: rgba(248, 236, 212, 0.16); background: rgba(248, 236, 212, 0.07); color: var(--cream); }
+.gate__tools .lang-seg { background: var(--surface-2); border-color: var(--border); }
+.gate__tools .lang-seg button { color: var(--text); }
+.gate__tools .lang-seg button:hover { color: var(--gold-strong); }
+.gate__tools .lang-seg button.is-active { color: #1c0f05; }
+.gate__tools .adm-iconbtn { border-color: var(--border); background: var(--surface-2); color: var(--text); }
 
 /* ---------------------------------------------------------------- Empty/loading */
 .empty {

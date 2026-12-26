@@ -2049,6 +2049,67 @@
     return waLink(lines.join('\n'));
   }
 
+  /* ------------------------------------------------------------------------
+     15 bis. ALERTE DE COMMANDE (optionnelle) — backend gratuit Apps Script
+     Envoie la commande au propriétaire (Google Sheets + alerte ntfy/e-mail).
+     Silencieux et sans effet tant que js/orders-config.js est vide.
+     Le lien WhatsApp reste le canal principal ; l'échec réseau est ignoré.
+     ------------------------------------------------------------------------ */
+  function sendOrderAlert(order) {
+    try {
+      const cfg = window.IBRAHIM_ORDERS;
+      if (!cfg || !cfg.api || !cfg.key) return;
+      if (typeof window.fetch !== 'function') return;
+      const payload = {
+        action: 'order',
+        publicKey: String(cfg.key),
+        order: {
+          ref: order.ref,
+          dateISO: order.dateISO,
+          customer: {
+            firstname: order.customer.firstname,
+            lastname: order.customer.lastname,
+            phone: order.customer.phone,
+            cityName: order.customer.cityName,
+            address: order.customer.address,
+            note: order.customer.note
+          },
+          payment: order.payment,
+          items: order.items.map(function (it) {
+            return {
+              name: it.name,
+              variantLabel: it.variantLabel,
+              qty: it.qty,
+              unitPrice: it.unitPrice,
+              lineTotal: it.lineTotal
+            };
+          }),
+          subtotal: order.subtotal,
+          shipping: order.shipping,
+          total: order.total,
+          lang: order.lang,
+          source: 'site'
+        }
+      };
+      const api = String(cfg.api);
+      const body = JSON.stringify(payload);
+      // text/plain évite la requête préflight CORS (Apps Script l'accepte).
+      const send = function (mode) {
+        return window.fetch(api, {
+          method: 'POST',
+          mode: mode,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: body,
+          keepalive: true
+        });
+      };
+      send('cors').catch(function () {
+        // Deuxième tentative en mode opaque : le backend est idempotent par référence.
+        try { send('no-cors').catch(function () { /* ignore */ }); } catch (e) { /* ignore */ }
+      });
+    } catch (e) { /* le lien WhatsApp reste le canal principal */ }
+  }
+
   function handleCheckoutSubmit() {
     const errors = validateCheckout();
     checkoutErrors = errors;
@@ -2106,6 +2167,8 @@
     if (waWin) {
       try { waWin.opener = null; } catch (e) { /* ignore */ }
     }
+    // Alerte instantanée au propriétaire (backend gratuit optionnel, sans bloquer WhatsApp)
+    sendOrderAlert(order);
   }
 
   /* ------------------------------------------------------------------------

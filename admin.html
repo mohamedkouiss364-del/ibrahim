@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Espace administrateur IBRAHIM Natural Honey : suivi des commandes du Trio de Miels Bruts, statuts et notifications en temps réel.">
+  <meta name="theme-color" content="#1e1009" id="admin-theme-color">
+  <title>IBRAHIM Admin — Commandes &amp; alertes</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="apple-touch-icon" href="admin-assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest-admin.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="IBRAHIM Admin">
+  <link rel="stylesheet" href="css/admin.css">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      var th = null;
+      try { th = localStorage.getItem('ibrahim_admin_theme'); } catch (e) {}
+      d.setAttribute('data-theme', th === 'dark' ? 'dark' : 'light');
+      var lg = null;
+      try { lg = localStorage.getItem('ibrahim_admin_lang'); } catch (e) {}
+      if (lg === 'fr' || lg === 'en' || lg === 'ar') {
+        d.setAttribute('lang', lg);
+        d.setAttribute('dir', lg === 'ar' ? 'rtl' : 'ltr');
+      }
+    })();
+  </script>
+</head>
+<body class="admin-body">
+  <a class="skip-link" href="#admin-root" data-a="skip">Aller au contenu</a>
+  <div id="admin-root" class="admin-root"></div>
+  <noscript><p class="noscript">JavaScript est requis pour l'espace administrateur.</p></noscript>
+  <div id="admin-sheet-root"></div>
+  <div id="admin-toasts" class="admin-toasts" aria-live="polite" aria-atomic="false"></div>
+  <script src="js/admin-i18n.js" defer></script>
+  <script src="js/admin-core.js" defer></script>
+  <script src="js/admin-view.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</body>
+</html>

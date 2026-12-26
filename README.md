@@ -36,8 +36,19 @@ IBRAHIM/
 ├── contact.html        Coordonnées, formulaire WhatsApp, FAQ
 ├── panier.html         Panier (quantités, livraison gratuite, total)
 ├── commande.html       Finalisation de commande (COD uniquement) + confirmation
+├── admin.html          Espace admin (PWA installable sur iPhone/Android, noindex)
+├── manifest-admin.webmanifest  Manifest PWA de l'espace admin
+├── sw-admin.js         Service Worker de la coque admin (hors-ligne)
+├── admin-assets/       Icônes de l'application admin (192, 512, maskable, Apple)
 ├── css/style.css       Feuille de styles complète (responsive, RTL, mode nuit)
+├── css/admin.css       Styles de l'espace admin (AR/FR/EN, clair/sombre)
 ├── js/script.js        Toute la logique : traductions, produit, panier, commande, navigation
+├── js/orders-config.js Configuration publique des alertes de commande (vide par défaut)
+├── js/admin-i18n.js    Traductions AR / FR / EN et icônes de l'espace admin
+├── js/admin-core.js    État, stockage local et API Apps Script (fetch + JSONP) de l'admin
+├── js/admin-view.js    Vues de l'admin : connexion, tableau de bord, réglages
+├── js/admin.js         Actions de l'admin : synchro, statuts, notifications, événements
+├── backend/ibrahim-orders.gs   Modèle du backend gratuit (Google Apps Script + Sheets)
 ├── js/three-hero.js    Scène 3D du hero (alvéoles dorées, gouttes, bulles, poussière)
 ├── js/vendor/          Three.js r149 auto-hébergé (licence MIT, aucun CDN)
 ├── fonts/              Polices auto-hébergées (.woff2) : Cormorant Garamond, Manrope, Tajawal
@@ -48,12 +59,13 @@ IBRAHIM/
 ## 3. Fonctionnalités
 
 - **Trilingue FR / EN / AR (RTL)** : changement instantané depuis l'en-tête (ou le menu mobile), sans quitter la page. La langue est mémorisée (`localStorage`, clé `ibrahim_lang`) et peut être forcée par URL : `index.html?lang=ar`.
-- **Mode nuit (dark mode)** : bouton lune / soleil dans l'en-tête, mémorisé dans `localStorage` (`ibrahim_theme`), appliqué avant le premier rendu (pas de flash) sur les 6 pages, avec logo clair, boutons or et contrastes adaptés ; compatible FR / EN / AR et mobile. Sans choix enregistré, le thème suit la préférence du système (`prefers-color-scheme`) ; il peut être forcé par URL : `index.html?theme=dark` ou `?theme=light`. Le `meta theme-color` suit également le thème.
+- **Mode nuit (dark mode)** : bouton lune / soleil dans l'en-tête, mémorisé dans `localStorage` (`ibrahim_theme`), appliqué avant le premier rendu (pas de flash) sur toutes les pages (y compris l'espace admin), avec logo clair, boutons or et contrastes adaptés ; compatible FR / EN / AR et mobile. Sans choix enregistré, le thème suit la préférence du système (`prefers-color-scheme`) ; il peut être forcé par URL : `index.html?theme=dark` ou `?theme=light`. Le `meta theme-color` suit également le thème.
 - **Produit unique réel** : le **Trio de Miels Bruts** — Caroube, Sidr et Eucalyptus, 3 pots de 250 g, non filtrés et non chauffés — au prix de **300 DH**. La fiche s'ouvre dans une modale avec galerie de deux photos réelles, quantité (max. 20) et total calculé en direct.
 - **Expérience 3D** : scène WebGL Three.js locale dans le hero (alvéoles dorées, gouttes de miel, bulles et poussière lumineuse) avec parallaxe au survol, adaptée au mode nuit et au RTL ; inclinaison 3D avec reflet sur le visuel du hero et les cartes produit. Three.js est auto-hébergé (aucun appel externe, aucun coût), la scène est allégée sur mobile, figée sur une pose fixe avec `prefers-reduced-motion` et ignorée proprement si WebGL n'est pas disponible.
 - **Panier** : quantités, suppression, vidage, sous-total, **livraison gratuite (0 DH) partout au Maroc** et total mis à jour en direct. Persistance dans `localStorage` (`ibrahim_cart_v1`).
 - **Commande** : formulaire de coordonnées validé (**prénom**, **nom de famille**, téléphone marocain, **ville / province / préfecture** à choisir dans la liste complète des 12 régions et 75 préfectures et provinces du Maroc, **adresse** et **note facultative**), **paiement à la livraison uniquement (espèces à la réception, aucun paiement en ligne)**, récapitulatif, génération d'une référence `IB-…`, envoi de la commande formatée sur WhatsApp, puis page de confirmation (conservée au rechargement via `sessionStorage`, `ibrahim_last_order_v1`). Le panier est vidé après commande.
 - **Contact** : coordonnées réelles (WhatsApp, téléphone, adresse à Rabat, horaires 7j/7 de 9h à 19h), formulaire validé qui ouvre WhatsApp avec le message prérempli, FAQ dépliable.
+- **Application admin gratuite (PWA) + alertes instantanées** : `admin.html` est une application installable sur iPhone/iPad (Safari → Partager → « Sur l'écran d'accueil ») et sur Android, protégée par une clé privée, qui liste les commandes, permet de changer leur statut (nouvelle, confirmée, expédiée, livrée, annulée), d'appeler / WhatsApp / copier l'adresse du client et d'envoyer une notification de test. Elle s'appuie sur un backend **100 % gratuit** : Google Apps Script + Google Sheets (modèle dans `backend/ibrahim-orders.gs`). À chaque commande validée sur le site, le backend enregistre la commande dans le classeur, envoie une alerte **ntfy.sh** (notification instantanée sur iPhone même application fermée via l'app gratuite ntfy) et un **e-mail** au propriétaire. Détails complets à la section 4 e).
 - **Accessibilité & finitions** : lien d'évitement, navigation clavier, `aria-*`, focus visible, animations désactivées avec `prefers-reduced-motion`, images `loading="lazy"`, favicon et logo vectoriels.
 
 ## 4. Personnalisation
@@ -95,6 +107,27 @@ La liste des villes proposées à la commande se trouve dans `MA_REGIONS` (`js/s
 - Logo : `images/logo.svg` (fond clair), `images/logo-light.svg` (fond sombre, utilisé automatiquement en mode nuit via les attributs `data-logo` / `data-logo-dark`), `images/logo-mark.svg` (symbole seul), `images/favicon.svg`. Rasters : `logo.png`, `logo-light.png`, `logo-mark.png`.
 - L'en-tête, le menu mobile et le pied de page sont construits dans `js/script.js` (`renderChrome`).
 
+### e) Application d'administration gratuite et alertes de commande
+
+**Architecture (aucun serveur à louer, aucun service payant, aucune carte bancaire)**
+
+- **Site statique** : à la validation de `commande.html`, WhatsApp s'ouvre comme avant, puis `sendOrderAlert()` (`js/script.js`) envoie la commande en `POST` (corps JSON en `text/plain`, sans requête préflight) vers le backend si `js/orders-config.js` contient `api` et `key`. Si ces valeurs sont vides, aucune requête n'est émise (site inchangé).
+- **Backend gratuit** (`backend/ibrahim-orders.gs`) : application web **Google Apps Script** liée à un **Google Sheet**. `doPost` valide la commande (champs, téléphone marocain, articles, total cohérent), l'enregistre dans l'onglet `Commandes` (idempotent par référence `IB-…` grâce à `LockService`), puis envoie une alerte **ntfy.sh** (`POST https://ntfy.sh/<sujet>`) et un **e-mail** (`MailApp`). `doGet` expose l'API privée de l'admin (`verify`, `list`, `config`, `status`, `test`), protégée par la clé admin, avec repli JSONP (`callback=`) si CORS est bloqué.
+- **Espace admin** (`admin.html`) : PWA installable, `noindex`, protégée par un écran de connexion (URL `/exec` + clé admin), thème clair/sombre, **AR (RTL par défaut) / FR / EN**. Tableau de bord : statistiques, filtres par statut, recherche, fiches de commande (nom, téléphone, ville/province, adresse, note, articles, total, paiement à la livraison), changement de statut (nouvelle, confirmée, expédiée, livrée, annulée), boutons Appeler / WhatsApp / Copier l'adresse, rafraîchissement automatique toutes les 15 s, réglages (sujet ntfy, lien du classeur, test d'alerte, déconnexion), notifications du navigateur. Le Service Worker (`sw-admin.js`) ne met en cache que la coque de l'admin (même origine), jamais les appels Apps Script ou ntfy.
+
+**Mise en place (une seule fois, 5 minutes)**
+
+1. Créer un Google Sheet, puis **Extensions → Apps Script**. Coller le contenu **personnalisé** de `ibrahim-orders.gs` (livré séparément avec `ADMIN_KEY`, `PUBLIC_KEY` et `NTFY_TOPIC` générés aléatoirement, à ne jamais publier), puis **Déployer → Nouvelle application web** : Exécuter en tant que `Moi`, Accès `Tout le monde`. Copier l'URL qui finit par `/exec`.
+2. Renseigner `js/orders-config.js` : `api` = URL `/exec`, `key` = `PUBLIC_KEY`. La clé privée `ADMIN_KEY` reste hors du site public.
+3. Ouvrir `admin.html`, saisir l'URL `/exec` et la clé admin (ou ouvrir un lien `admin.html#cfg=…`), puis enregistrer. L'onglet `Commandes` est créé automatiquement.
+4. **iPhone** : ouvrir `admin.html` dans Safari → Partager → « Sur l'écran d'accueil » (application gratuite, sans compte Apple Developer ni App Store). Installer l'app gratuite **ntfy** et s'abonner au sujet `NTFY_TOPIC` (affiché dans Réglages → Alertes instantanées ntfy) pour recevoir les alertes même application fermée ; en option, autoriser les notifications du navigateur quand l'app est ouverte.
+
+**Sécurité et limites**
+
+- Deux clés distinctes : la clé **publique** d'écriture (présente dans le site, permet uniquement d'ajouter une commande) et la clé **admin** privée (jamais dans le dossier public). Le fichier `backend/ibrahim-orders.gs` du dossier public ne contient que des valeurs à remplacer.
+- `ntfy.sh` et les quotas Google (environ 100 e-mails/jour pour un compte Gmail, volume d'écriture Sheets) sont gratuits dans un usage normal. Le sujet ntfy aléatoire fait office de secret pour l'abonnement.
+- Si le réseau ou le backend échoue, la commande WhatsApp n'est jamais bloquée ; la commande est enregistrée dans le Sheet dès que le `POST` aboutit.
+
 ## 5. Crédits
 
 - **Polices** (Google Fonts, licence SIL Open Font License 1.1, auto-hébergées) : Cormorant Garamond, Manrope, Tajawal.
@@ -104,6 +137,6 @@ La liste des villes proposées à la commande se trouve dans `MA_REGIONS` (`js/s
 
 ## 6. Limites et mise en production
 
-- Site **100 % front-end** : aucune commande n'est enregistrée sur un serveur, aucun paiement en ligne n'est encaissé. La commande est transmise via WhatsApp et confirmée manuellement ; le paiement se fait en espèces à la livraison.
-- Pour encaisser des paiements en ligne ou gérer un stock, connectez le formulaire de `commande.html` à un back-end ou à un service de paiement (CMI, Stripe, etc.).
+- Site **100 % front-end** : aucune commande n'est enregistrée sur un serveur, aucun paiement en ligne n'est encaissé. La commande est transmise via WhatsApp et confirmée manuellement ; le paiement se fait en espèces à la livraison. En option gratuite, le backend Apps Script décrit à la section 4 e) archive chaque commande dans Google Sheets et envoie les alertes ntfy / e-mail.
+- Pour encaisser des paiements en ligne ou gérer un stock, connectez le formulaire de `commande.html` à un service de paiement (CMI, Stripe, etc.).
 - Pensez à héberger le dossier sur un hébergeur statique (Netlify, Vercel, GitHub Pages, hébergement mutualisé) en HTTPS.
